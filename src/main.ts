@@ -655,6 +655,11 @@ class RunnerScene extends Phaser.Scene {
     } else if (sirenActive) {
       charTexture = gliding ? SIREN_GLIDE : duck ? SIREN_CROUCH : model.grounded ? SIREN_RUN : SIREN_BASE;
       charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
+      if (duck) {
+        heroWidth = 145;
+        heroHeight = 52.5; // Scale up proportionally to match running head and torso volume
+        heroYOffset = 4 - (52.5 - 43) / 2; // Keep bottom contact aligned to ground
+      }
     } else if (smallMonsterActive) {
       charTexture = gliding ? SMALL_MONSTER_GLIDE : duck ? SMALL_MONSTER_CROUCH : model.grounded ? SMALL_MONSTER_RUN : SMALL_MONSTER_BASE;
       charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
