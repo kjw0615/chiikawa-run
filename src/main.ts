@@ -656,8 +656,8 @@ class RunnerScene extends Phaser.Scene {
       charTexture = gliding ? SIREN_GLIDE : duck ? SIREN_CROUCH : model.grounded ? SIREN_RUN : SIREN_BASE;
       charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
       if (gliding) {
-        heroWidth = 135;
-        heroHeight = 100; // Enlarge glide image size so character volume matches airborne jump presence
+        heroWidth = 124;
+        heroHeight = 91; // Finely tuned glide size to match jump perfectly without feeling oversized
         heroYOffset = 4;
       } else if (duck) {
         heroWidth = 145;
