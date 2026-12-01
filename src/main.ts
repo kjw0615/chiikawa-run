@@ -77,7 +77,11 @@ const SIREN_RUN = 'momonga-siren-run';
 const SIREN_BASE = 'momonga-siren-base', SIREN_CROUCH = 'momonga-siren-crouch', SIREN_GLIDE = 'momonga-siren-glide';
 const SIREN_TEXTURES = [SIREN_RUN, SIREN_BASE, SIREN_CROUCH, SIREN_GLIDE];
 
-type TestSkinType = 'none' | 'chiikawa' | 'hachiware' | 'usagi' | 'small-monster' | 'siren' | 'dekatsuyo' | 'anoko' | 'magical' | 'magical-dark' | 'super-magical' | 'hula';
+const BAT_RUN = 'momonga-bat-run';
+const BAT_BASE = 'momonga-bat-base', BAT_CROUCH = 'momonga-bat-crouch', BAT_GLIDE = 'momonga-bat-glide';
+const BAT_TEXTURES = [BAT_RUN, BAT_BASE, BAT_CROUCH, BAT_GLIDE];
+
+type TestSkinType = 'none' | 'chiikawa' | 'hachiware' | 'usagi' | 'small-monster' | 'siren' | 'bat' | 'dekatsuyo' | 'anoko' | 'magical' | 'magical-dark' | 'super-magical' | 'hula';
 let currentTestSkin: TestSkinType = 'none';
 let hulaArtFailed = false;
 let chiikawaArtFailed = false;
@@ -85,6 +89,7 @@ let hachiwareArtFailed = false;
 let usagiArtFailed = false;
 let smallMonsterArtFailed = false;
 let sirenArtFailed = false;
+let batArtFailed = false;
 let dekatsuyoArtFailed = false;
 let anokoArtFailed = false;
 let magicalArtFailed = false;
@@ -369,6 +374,7 @@ class RunnerScene extends Phaser.Scene {
       if (SUPER_MAGICAL_TEXTURES.includes(file.key)) { superMagicalArtFailed = true; return; }
       if (SMALL_MONSTER_TEXTURES.includes(file.key)) { smallMonsterArtFailed = true; return; }
       if (SIREN_TEXTURES.includes(file.key)) { sirenArtFailed = true; return; }
+      if (BAT_TEXTURES.includes(file.key)) { batArtFailed = true; return; }
       if (!Background.owns(file.key) && file.key !== CAMEO_ATLAS) this.loadFailed = true;
     }); // background, cameo and test-skin art are optional
     Background.preload(this);
@@ -424,6 +430,10 @@ class RunnerScene extends Phaser.Scene {
     this.load.image(SIREN_BASE, '/assets/momonga-siren-base.webp');
     this.load.image(SIREN_GLIDE, '/assets/momonga-siren-glide.webp');
     this.load.spritesheet(SIREN_CROUCH, '/assets/momonga-siren-crouch.webp', { frameWidth: 192, frameHeight: 72 });
+    this.load.spritesheet(BAT_RUN, '/assets/momonga-bat-run.webp', { frameWidth: 256, frameHeight: 224 });
+    this.load.image(BAT_BASE, '/assets/momonga-bat-base.webp');
+    this.load.image(BAT_GLIDE, '/assets/momonga-bat-glide.webp');
+    this.load.spritesheet(BAT_CROUCH, '/assets/momonga-bat-crouch.webp', { frameWidth: 192, frameHeight: 72 });
   }
   create() {
     if (this.loadFailed) { preparing = false; model.pause(); loading.textContent = '이미지를 불러오지 못했어요. 새로고침해 주세요.'; this.scene.pause(); return; }
@@ -607,7 +617,7 @@ class RunnerScene extends Phaser.Scene {
     const equippedSkin = authService.getUser()?.equippedSkin;
     const activeSkin = currentTestSkin !== 'none'
       ? currentTestSkin
-      : (equippedSkin === 'momonga-super-magical' ? 'super-magical' : equippedSkin === 'momonga-magical-dark' ? 'magical-dark' : equippedSkin === 'momonga-magical' ? 'magical' : equippedSkin === 'momonga-kigurumi-siren' ? 'siren' : equippedSkin === 'momonga-kigurumi-small-monster' ? 'small-monster' : equippedSkin === 'momonga-kigurumi-anoko' ? 'anoko' : equippedSkin === 'momonga-kigurumi-dekatsuyo' ? 'dekatsuyo' : equippedSkin === 'momonga-kigurumi-usagi' ? 'usagi' : equippedSkin === 'momonga-kigurumi-hachiware' ? 'hachiware' : equippedSkin === 'momonga-kigurumi-chiikawa' ? 'chiikawa' : equippedSkin === 'momonga-hula' ? 'hula' : 'none');
+      : (equippedSkin === 'momonga-bat' ? 'bat' : equippedSkin === 'momonga-super-magical' ? 'super-magical' : equippedSkin === 'momonga-magical-dark' ? 'magical-dark' : equippedSkin === 'momonga-magical' ? 'magical' : equippedSkin === 'momonga-kigurumi-siren' ? 'siren' : equippedSkin === 'momonga-kigurumi-small-monster' ? 'small-monster' : equippedSkin === 'momonga-kigurumi-anoko' ? 'anoko' : equippedSkin === 'momonga-kigurumi-dekatsuyo' ? 'dekatsuyo' : equippedSkin === 'momonga-kigurumi-usagi' ? 'usagi' : equippedSkin === 'momonga-kigurumi-hachiware' ? 'hachiware' : equippedSkin === 'momonga-kigurumi-chiikawa' ? 'chiikawa' : equippedSkin === 'momonga-hula' ? 'hula' : 'none');
 
     const hulaActive = activeSkin === 'hula' && !hulaArtFailed && HULA_TEXTURES.every(key => this.textures.exists(key));
     const chiikawaActive = activeSkin === 'chiikawa' && !chiikawaArtFailed && CHIIKAWA_TEXTURES.every(key => this.textures.exists(key));
@@ -615,6 +625,7 @@ class RunnerScene extends Phaser.Scene {
     const usagiActive = activeSkin === 'usagi' && !usagiArtFailed && USAGI_TEXTURES.every(key => this.textures.exists(key));
     const smallMonsterActive = activeSkin === 'small-monster' && !smallMonsterArtFailed && SMALL_MONSTER_TEXTURES.every(key => this.textures.exists(key));
     const sirenActive = activeSkin === 'siren' && !sirenArtFailed && SIREN_TEXTURES.every(key => this.textures.exists(key));
+    const batActive = activeSkin === 'bat' && !batArtFailed && BAT_TEXTURES.every(key => this.textures.exists(key));
     const dekatsuyoActive = activeSkin === 'dekatsuyo' && !dekatsuyoArtFailed && DEKATSUYO_TEXTURES.every(key => this.textures.exists(key));
     const anokoActive = activeSkin === 'anoko' && !anokoArtFailed && ANOKO_TEXTURES.every(key => this.textures.exists(key));
     const magicalActive = activeSkin === 'magical' && !magicalArtFailed && MAGICAL_TEXTURES.every(key => this.textures.exists(key));
@@ -662,6 +673,14 @@ class RunnerScene extends Phaser.Scene {
       } else if (duck) {
         heroWidth = 145;
         heroHeight = 52.5; // Scale up proportionally to match running head and torso volume
+        heroYOffset = 4 - (52.5 - 43) / 2; // Keep bottom contact aligned to ground
+      }
+    } else if (batActive) {
+      charTexture = gliding ? BAT_GLIDE : duck ? BAT_CROUCH : model.grounded ? BAT_RUN : BAT_BASE;
+      charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
+      if (duck) {
+        heroWidth = 135;
+        heroHeight = 52.5; // Bat costume has spread wings, upscale slightly to maintain substantial volume
         heroYOffset = 4 - (52.5 - 43) / 2; // Keep bottom contact aligned to ground
       }
     } else if (smallMonsterActive) {
@@ -1575,6 +1594,16 @@ const SKIN_CONFIGS: Record<string, SkinAssetConfig> = {
     crouchFrameW: 192, crouchFrameH: 72,
     glideAspectW: 138, glideAspectH: 101
   },
+  'momonga-bat': {
+    name: '할로윈 박쥐 인형옷',
+    runSrc: '/assets/momonga-bat-run.webp',
+    baseSrc: '/assets/momonga-bat-base.webp',
+    crouchSrc: '/assets/momonga-bat-crouch.webp',
+    glideSrc: '/assets/momonga-bat-glide.webp',
+    idleSrc: '/assets/momonga-bat-idle.webp',
+    crouchFrameW: 192, crouchFrameH: 72,
+    glideAspectW: 138, glideAspectH: 101
+  },
   'momonga-kigurumi-siren': {
     name: '세이렌 인형옷 스킨',
     runSrc: '/assets/momonga-siren-run.webp',
@@ -1897,6 +1926,7 @@ function getActiveSkinId(): { id: string; name: string; runSrc: string } {
       'hachiware': { id: 'momonga-kigurumi-hachiware', name: '하치와레 인형옷', runSrc: '/assets/momonga-hachiware-run.webp' },
       'usagi': { id: 'momonga-kigurumi-usagi', name: '우사기 인형옷', runSrc: '/assets/momonga-usagi-kigurumi-run.webp' },
       'siren': { id: 'momonga-kigurumi-siren', name: '세이렌 인형옷', runSrc: '/assets/momonga-siren-run.webp' },
+      'bat': { id: 'momonga-bat', name: '할로윈 박쥐 인형옷', runSrc: '/assets/momonga-bat-run.webp' },
       'small-monster': { id: 'momonga-kigurumi-small-monster', name: '소형 몬스터 인형옷', runSrc: '/assets/momonga-small-monster-run.webp' },
       'dekatsuyo': { id: 'momonga-kigurumi-dekatsuyo', name: '데카츠요 인형옷', runSrc: '/assets/momonga-dekatsuyo-run.webp' },
       'anoko': { id: 'momonga-kigurumi-anoko', name: '아노코 인형옷', runSrc: '/assets/momonga-anoko-run.webp' },

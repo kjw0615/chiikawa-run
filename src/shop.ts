@@ -102,6 +102,15 @@ export const SHOP_ITEMS: ShopItem[] = [
     idleImg: '/assets/momonga-super-magical-idle.webp'
   },
   {
+    id: 'momonga-bat',
+    name: '할로윈 박쥐 인형옷',
+    desc: '보라색 털 후드와 주황색 박쥐 날개, 나비넥타이와 앙칼진 눈썹 표정의 할로윈 기념 박쥐 인형옷 코스튬',
+    price: 400,
+    icon: '/assets/momonga-bat-idle.webp',
+    preview: '/assets/momonga-bat-run.webp',
+    idleImg: '/assets/momonga-bat-idle.webp'
+  },
+  {
     id: 'momonga-kigurumi-siren',
     name: '세이렌 인형옷 스킨',
     desc: '붉은 조개 귀와 비늘 지느러미, 다리 없는 인어 형태의 세이렌 코스튬',
