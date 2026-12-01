@@ -111,6 +111,15 @@ export const SHOP_ITEMS: ShopItem[] = [
     idleImg: '/assets/momonga-bat-idle.webp'
   },
   {
+    id: 'momonga-kuromi',
+    name: '쿠로미 인형옷',
+    desc: '검은 광대 모자와 연분홍 해골 마크, 핑크 방울 칼라와 앙칼진 눈썹 표정의 쿠로미 인형옷 코스튬',
+    price: 400,
+    icon: '/assets/momonga-kuromi-idle.webp',
+    preview: '/assets/momonga-kuromi-run.webp',
+    idleImg: '/assets/momonga-kuromi-idle.webp'
+  },
+  {
     id: 'momonga-kigurumi-siren',
     name: '세이렌 인형옷 스킨',
     desc: '붉은 조개 귀와 비늘 지느러미, 다리 없는 인어 형태의 세이렌 코스튬',
