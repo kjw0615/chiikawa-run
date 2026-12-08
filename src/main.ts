@@ -689,7 +689,10 @@ class RunnerScene extends Phaser.Scene {
     } else if (batActive) {
       charTexture = gliding ? BAT_GLIDE : duck ? BAT_CROUCH : model.grounded ? BAT_RUN : BAT_BASE;
       charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
-      if (duck) {
+      if (gliding) {
+        heroWidth = 124;
+        heroHeight = 91; // Match running and jumping head/body volume
+      } else if (duck) {
         heroWidth = 135;
         heroHeight = 52.5; // Bat costume has spread wings, upscale slightly to maintain substantial volume
         heroYOffset = 4 - (52.5 - 43) / 2; // Keep bottom contact aligned to ground
@@ -718,7 +721,10 @@ class RunnerScene extends Phaser.Scene {
     } else if (kuromiActive) {
       charTexture = gliding ? KUROMI_GLIDE : duck ? KUROMI_CROUCH : model.grounded ? KUROMI_RUN : KUROMI_BASE;
       charFrame = gliding || !duck && !model.grounded ? '__BASE' : duck ? moving ? crawlFrame : 0 : runFrame;
-      if (duck) {
+      if (gliding) {
+        heroWidth = 124;
+        heroHeight = 91; // Match running and jumping head/body volume
+      } else if (duck) {
         heroWidth = 135.0;
         heroHeight = 52.5;
         heroYOffset = 4 - (52.5 - 43) / 2;
